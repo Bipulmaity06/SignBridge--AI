@@ -1,0 +1,381 @@
+{
+  "best_model_name": "Keras MLP",
+  "test_accuracy": 0.9762486901851205,
+  "macro_f1": 0.9709875270713426,
+  "weighted_f1": 0.9760634293087994,
+  "per_class": [
+    {
+      "label": "0",
+      "precision": 0.8571428571428571,
+      "recall": 0.8,
+      "f1": 0.8275862068965517,
+      "support": 30
+    },
+    {
+      "label": "1",
+      "precision": 1.0,
+      "recall": 0.8352941176470589,
+      "f1": 0.9102564102564102,
+      "support": 85
+    },
+    {
+      "label": "2",
+      "precision": 1.0,
+      "recall": 0.956989247311828,
+      "f1": 0.978021978021978,
+      "support": 93
+    },
+    {
+      "label": "3",
+      "precision": 0.99,
+      "recall": 1.0,
+      "f1": 0.9949748743718593,
+      "support": 99
+    },
+    {
+      "label": "4",
+      "precision": 1.0,
+      "recall": 0.98989898989899,
+      "f1": 0.9949238578680203,
+      "support": 99
+    },
+    {
+      "label": "5",
+      "precision": 0.9803921568627451,
+      "recall": 1.0,
+      "f1": 0.9900990099009901,
+      "support": 100
+    },
+    {
+      "label": "6",
+      "precision": 0.9878048780487805,
+      "recall": 0.826530612244898,
+      "f1": 0.9,
+      "support": 98
+    },
+    {
+      "label": "7",
+      "precision": 0.9893617021276596,
+      "recall": 1.0,
+      "f1": 0.9946524064171123,
+      "support": 93
+    },
+    {
+      "label": "8",
+      "precision": 1.0,
+      "recall": 0.968421052631579,
+      "f1": 0.983957219251337,
+      "support": 95
+    },
+    {
+      "label": "9",
+      "precision": 0.99,
+      "recall": 1.0,
+      "f1": 0.9949748743718593,
+      "support": 99
+    },
+    {
+      "label": "A",
+      "precision": 0.9666666666666667,
+      "recall": 1.0,
+      "f1": 0.9830508474576272,
+      "support": 174
+    },
+    {
+      "label": "B",
+      "precision": 0.9940828402366864,
+      "recall": 0.9940828402366864,
+      "f1": 0.9940828402366864,
+      "support": 169
+    },
+    {
+      "label": "C",
+      "precision": 0.9764705882352941,
+      "recall": 0.9880952380952381,
+      "f1": 0.9822485207100592,
+      "support": 168
+    },
+    {
+      "label": "D",
+      "precision": 0.9946808510638298,
+      "recall": 0.9946808510638298,
+      "f1": 0.9946808510638298,
+      "support": 188
+    },
+    {
+      "label": "E",
+      "precision": 0.9897435897435898,
+      "recall": 0.9796954314720813,
+      "f1": 0.9846938775510204,
+      "support": 197
+    },
+    {
+      "label": "F",
+      "precision": 1.0,
+      "recall": 0.9953917050691244,
+      "f1": 0.9976905311778291,
+      "support": 217
+    },
+    {
+      "label": "G",
+      "precision": 1.0,
+      "recall": 0.9901960784313726,
+      "f1": 0.9950738916256158,
+      "support": 204
+    },
+    {
+      "label": "H",
+      "precision": 0.9900497512437811,
+      "recall": 0.995,
+      "f1": 0.9925187032418953,
+      "support": 200
+    },
+    {
+      "label": "I",
+      "precision": 0.9625668449197861,
+      "recall": 0.989010989010989,
+      "f1": 0.975609756097561,
+      "support": 182
+    },
+    {
+      "label": "J",
+      "precision": 1.0,
+      "recall": 0.9746192893401016,
+      "f1": 0.987146529562982,
+      "support": 197
+    },
+    {
+      "label": "K",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 216
+    },
+    {
+      "label": "L",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 211
+    },
+    {
+      "label": "M",
+      "precision": 0.9097744360902256,
+      "recall": 0.968,
+      "f1": 0.937984496124031,
+      "support": 125
+    },
+    {
+      "label": "N",
+      "precision": 0.9690721649484536,
+      "recall": 0.912621359223301,
+      "f1": 0.94,
+      "support": 103
+    },
+    {
+      "label": "O",
+      "precision": 0.9842105263157894,
+      "recall": 0.9639175257731959,
+      "f1": 0.9739583333333334,
+      "support": 194
+    },
+    {
+      "label": "P",
+      "precision": 0.9938271604938271,
+      "recall": 0.9938271604938271,
+      "f1": 0.9938271604938271,
+      "support": 162
+    },
+    {
+      "label": "Q",
+      "precision": 0.9824561403508771,
+      "recall": 0.9824561403508771,
+      "f1": 0.9824561403508771,
+      "support": 171
+    },
+    {
+      "label": "R",
+      "precision": 0.976878612716763,
+      "recall": 0.8535353535353535,
+      "f1": 0.9110512129380054,
+      "support": 198
+    },
+    {
+      "label": "S",
+      "precision": 0.9813084112149533,
+      "recall": 0.9905660377358491,
+      "f1": 0.9859154929577465,
+      "support": 212
+    },
+    {
+      "label": "T",
+      "precision": 0.9945054945054945,
+      "recall": 0.9836956521739131,
+      "f1": 0.9890710382513661,
+      "support": 184
+    },
+    {
+      "label": "U",
+      "precision": 0.8703703703703703,
+      "recall": 0.9641025641025641,
+      "f1": 0.9148418491484185,
+      "support": 195
+    },
+    {
+      "label": "V",
+      "precision": 0.9794871794871794,
+      "recall": 0.9947916666666666,
+      "f1": 0.9870801033591732,
+      "support": 192
+    },
+    {
+      "label": "W",
+      "precision": 0.9178743961352657,
+      "recall": 0.9895833333333334,
+      "f1": 0.9523809523809523,
+      "support": 192
+    },
+    {
+      "label": "X",
+      "precision": 0.9487179487179487,
+      "recall": 1.0,
+      "f1": 0.9736842105263158,
+      "support": 185
+    },
+    {
+      "label": "Y",
+      "precision": 1.0,
+      "recall": 0.9856459330143541,
+      "f1": 0.9927710843373494,
+      "support": 209
+    },
+    {
+      "label": "Z",
+      "precision": 0.9356435643564357,
+      "recall": 0.9947368421052631,
+      "f1": 0.9642857142857143,
+      "support": 190
+    }
+  ],
+  "top_confused_pairs": [
+    {
+      "pair": "R / U",
+      "class_a": "R",
+      "class_b": "U",
+      "a_as_b": 28,
+      "b_as_a": 0,
+      "total_errors": 28,
+      "suggestion": "'R' and 'U' differ by crossed vs parallel index/middle fingers; include x/z crossing offset features."
+    },
+    {
+      "pair": "6 / W",
+      "class_a": "6",
+      "class_b": "W",
+      "a_as_b": 17,
+      "b_as_a": 0,
+      "total_errors": 17,
+      "suggestion": "Digit '6' and letter 'W' both extend index, middle, and ring fingers; separate using thumb-to-pinky contact (present in '6', absent in 'W')."
+    },
+    {
+      "pair": "1 / X",
+      "class_a": "1",
+      "class_b": "X",
+      "a_as_b": 7,
+      "b_as_a": 0,
+      "total_errors": 7,
+      "suggestion": "Collect more varied webcam samples for '1' and 'X' (via src/collect.py) and consider adding explicit pairwise fingertip-to-thumb distance/angle features."
+    },
+    {
+      "pair": "1 / Z",
+      "class_a": "1",
+      "class_b": "Z",
+      "a_as_b": 7,
+      "b_as_a": 0,
+      "total_errors": 7,
+      "suggestion": "Collect more varied webcam samples for '1' and 'Z' (via src/collect.py) and consider adding explicit pairwise fingertip-to-thumb distance/angle features."
+    },
+    {
+      "pair": "M / N",
+      "class_a": "M",
+      "class_b": "N",
+      "a_as_b": 1,
+      "b_as_a": 6,
+      "total_errors": 7,
+      "suggestion": "Letters 'M' and 'N' differ mainly in whether 3 vs 2 fingers drape over the thumb; ensure good z-depth/front-view lighting or add explicit knuckle-over-thumb pairwise distances."
+    },
+    {
+      "pair": "0 / O",
+      "class_a": "0",
+      "class_b": "O",
+      "a_as_b": 2,
+      "b_as_a": 3,
+      "total_errors": 5,
+      "suggestion": "Digits '0' and letter 'O' share the same closed-circle fingerspelling posture; include thumb-to-index contact angle/distance features or context-aware letter/digit decoding."
+    },
+    {
+      "pair": "2 / V",
+      "class_a": "2",
+      "class_b": "V",
+      "a_as_b": 4,
+      "b_as_a": 0,
+      "total_errors": 4,
+      "suggestion": "Digit '2' and letter 'V' both extend index + middle fingers in a V-shape; distinguish via finger spread angle, palm orientation, or domain context."
+    },
+    {
+      "pair": "A / T",
+      "class_a": "A",
+      "class_b": "T",
+      "a_as_b": 0,
+      "b_as_a": 3,
+      "total_errors": 3,
+      "suggestion": "Collect more varied webcam samples for 'A' and 'T' (via src/collect.py) and consider adding explicit pairwise fingertip-to-thumb distance/angle features."
+    },
+    {
+      "pair": "E / M",
+      "class_a": "E",
+      "class_b": "M",
+      "a_as_b": 3,
+      "b_as_a": 0,
+      "total_errors": 3,
+      "suggestion": "Collect more varied webcam samples for 'E' and 'M' (via src/collect.py) and consider adding explicit pairwise fingertip-to-thumb distance/angle features."
+    },
+    {
+      "pair": "J / Z",
+      "class_a": "J",
+      "class_b": "Z",
+      "a_as_b": 3,
+      "b_as_a": 0,
+      "total_errors": 3,
+      "suggestion": "Collect more varied webcam samples for 'J' and 'Z' (via src/collect.py) and consider adding explicit pairwise fingertip-to-thumb distance/angle features."
+    }
+  ],
+  "model_comparison": [
+    {
+      "name": "Keras MLP",
+      "type": "keras",
+      "val_acc": 0.973363120811136,
+      "test_acc": 0.9762486901851205,
+      "test_f1": 0.9709875270713426,
+      "train_time_sec": 80.56,
+      "path": "C:\\Users\\BIPUL\\Desktop\\3rd_project\\models\\best_model.keras"
+    },
+    {
+      "name": "RandomForest",
+      "type": "sklearn",
+      "val_acc": 0.9537721257948101,
+      "test_acc": 0.9545930841774363,
+      "test_f1": 0.9476268686664111,
+      "train_time_sec": 30.4,
+      "path": "C:\\Users\\BIPUL\\Desktop\\3rd_project\\models\\rf_model.joblib"
+    },
+    {
+      "name": "SVM (RBF)",
+      "type": "sklearn",
+      "val_acc": 0.9719883141433235,
+      "test_acc": 0.9713587146349982,
+      "test_f1": 0.9686087043236845,
+      "train_time_sec": 191.44,
+      "path": "C:\\Users\\BIPUL\\Desktop\\3rd_project\\models\\svm_model.joblib"
+    }
+  ]
+}

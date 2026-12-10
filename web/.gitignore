@@ -1,0 +1,9 @@
+(
+echo .venv/
+echo __pycache__/
+echo .pytest_cache/
+echo data/
+echo asl_alphabet_train/
+echo American Sign Language Digits Dataset/
+echo *.csv
+) > .gitignore

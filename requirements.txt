@@ -1,0 +1,16 @@
+numpy==1.26.4
+mediapipe==0.10.21
+tensorflow==2.15.1
+opencv-python==4.11.0.86
+scikit-learn==1.9.1
+pandas==3.0.6
+matplotlib==3.11.2
+seaborn==0.13.2
+streamlit==1.60.0
+streamlit-webrtc==0.79.1
+pyttsx3==2.99
+pillow==12.3.0
+joblib==1.6.0
+protobuf==4.25.9
+av==18.1.1
+pytest==9.2.0

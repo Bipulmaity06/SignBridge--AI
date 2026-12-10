@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/
+asl_alphabet_train/
+American Sign Language Digits Dataset/
+*.csv

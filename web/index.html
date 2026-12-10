@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignPulse AI — Real-Time ASL Recognition (A-Z &amp; 0-9)</title>
+  <meta
+    name="description"
+    content="Real-time American Sign Language fingerspelling and digits recognition in your browser using MediaPipe HandLandmarker and a trained neural classifier."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <!-- Cursor glow & celebration confetti overlays -->
+  <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast notifications -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar" role="banner">
+    <div class="nav-inner container">
+      <a href="#hero" class="brand" aria-label="SignPulse AI Home">
+        <span class="brand-mark" aria-hidden="true">🤟</span>
+        <span class="brand-text">SignPulse <span class="gradient-text">AI</span></span>
+      </a>
+
+      <nav id="navLinks" class="nav-links" aria-label="Main navigation">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#live">Live Studio</a>
+        <a href="#library">Sign Library</a>
+        <a href="#practice">Practice</a>
+        <a href="#about">Model Info</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div
+          id="apiStatusPill"
+          class="status-pill status-loading"
+          role="status"
+          aria-live="polite"
+          title="FastAPI backend status"
+        >
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text">Checking API…</span>
+        </div>
+
+        <button
+          id="themeToggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Toggle light or dark theme"
+          title="Toggle light/dark theme"
+        >
+          <span id="themeIcon" aria-hidden="true">☀️</span>
+        </button>
+
+        <button
+          id="mobileMenuBtn"
+          class="icon-btn mobile-only"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- 1. Hero Section -->
+    <section id="hero" class="hero-section">
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-gradient-orb orb-cyan" aria-hidden="true"></div>
+      <div class="hero-gradient-orb orb-violet" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-badge reveal-load">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Privacy-First • 100% Browser Hand Tracking
+        </div>
+
+        <h1 class="hero-title reveal-load">
+          Translate <span class="gradient-text">ASL Signs</span><br />
+          at the Speed of Light
+        </h1>
+
+        <p class="hero-subtitle reveal-load">
+          Real-time American Sign Language recognition for all <strong>26 letters (A–Z)</strong> and
+          <strong>10 digits (0–9)</strong>. MediaPipe tracks 21 3D landmarks per hand locally in your
+          browser—only coordinates reach our neural classifier.
+        </p>
+
+        <div class="hero-cta reveal-load">
+          <a href="#live" class="btn btn-primary btn-lg">
+            <span>Start Recognition</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="#library" class="btn btn-glass btn-lg">
+            <span>Learn Signs</span>
+          </a>
+        </div>
+
+        <div class="hero-stats reveal-load" aria-label="Model highlights">
+          <div class="stat-card glass-card">
+            <span class="stat-value" data-count="36" data-suffix="">0</span>
+            <span class="stat-label">ASL Signs (0–9, A–Z)</span>
+          </div>
+          <div class="stat-card glass-card">
+            <span class="stat-value" data-count="97.6" data-decimals="1" data-suffix="%">0%</span>
+            <span class="stat-label">Test Accuracy (MLP)</span>
+          </div>
+          <div class="stat-card glass-card">
+            <span class="stat-value" data-count="126" data-suffix="">0</span>
+            <span class="stat-label">Normalized Features</span>
+          </div>
+          <div class="stat-card glass-card">
+            <span class="stat-value" data-count="15" data-suffix=" FPS">0 FPS</span>
+            <span class="stat-label">Throttled Inference</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. How It Works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Pipeline</span>
+          <h2>How SignPulse Works</h2>
+          <p>Four streamlined stages convert hand posture into spoken or copied text with zero video upload.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card glass-card reveal" style="--delay: 0ms">
+            <div class="step-num">01</div>
+            <div class="step-icon" aria-hidden="true">📷</div>
+            <h3>Webcam Capture</h3>
+            <p>Your browser accesses your webcam locally via WebRTC. Video frames stay strictly on your device.</p>
+          </article>
+
+          <article class="step-card glass-card reveal" style="--delay: 100ms">
+            <div class="step-num">02</div>
+            <div class="step-icon" aria-hidden="true">🖐️</div>
+            <h3>Hand Landmarks</h3>
+            <p>MediaPipe Tasks Vision detects up to 2 hands in real time, extracting 21 3D keypoints per hand.</p>
+          </article>
+
+          <article class="step-card glass-card reveal" style="--delay: 200ms">
+            <div class="step-num">03</div>
+            <div class="step-icon" aria-hidden="true">🧠</div>
+            <h3>Neural Classifier</h3>
+            <p>FastAPI applies wrist-centered normalization and predicts probabilities across 36 classes.</p>
+          </article>
+
+          <article class="step-card glass-card reveal" style="--delay: 300ms">
+            <div class="step-num">04</div>
+            <div class="step-icon" aria-hidden="true">💬</div>
+            <h3>Letter, Digit &amp; Speech</h3>
+            <p>10-frame majority voting smooths jitter; holding a sign for 1.5s builds words you can copy or speak.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Live Recognition Studio -->
+    <section id="live" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Live Studio</span>
+          <h2>Real-Time Recognition &amp; Word Builder</h2>
+          <p>Enable your camera, hold any sign steady for 1.5 seconds to append it, and build full sentences.</p>
+        </div>
+
+        <!-- Backend offline alert -->
+        <div id="backendOfflineBanner" class="alert-banner hidden" role="alert">
+          <strong>Backend Offline:</strong> Unable to reach <code>/health</code>. Start the server with
+          <code>python web_api/server.py</code> and refresh.
+        </div>
+
+        <div class="live-grid">
+          <!-- Left: Webcam + Skeleton Canvas -->
+          <div class="webcam-panel glass-card">
+            <div class="panel-topbar">
+              <div class="cam-controls">
+                <button id="startCamBtn" class="btn btn-primary" type="button">
+                  Start Camera
+                </button>
+                <button id="stopCamBtn" class="btn btn-glass hidden" type="button">
+                  Stop Camera
+                </button>
+              </div>
+              <div class="cam-badges">
+                <span id="fpsBadge" class="mini-badge">0 FPS</span>
+                <span id="handBadge" class="mini-badge badge-muted">Camera Off</span>
+              </div>
+            </div>
+
+            <div class="video-stage">
+              <video id="webcamVideo" autoplay playsinline muted></video>
+              <canvas id="landmarkCanvas" aria-label="Hand landmark skeleton overlay"></canvas>
+
+              <!-- Loading skeleton state -->
+              <div id="camLoadingOverlay" class="stage-overlay hidden" role="status">
+                <div class="skeleton-pulse"></div>
+                <p>Loading MediaPipe HandLandmarker model…</p>
+              </div>
+
+              <!-- Idle / Permission denied / Error state -->
+              <div id="camStateOverlay" class="stage-overlay">
+                <div class="overlay-icon" aria-hidden="true">🎥</div>
+                <h3 id="camStateTitle">Camera Ready</h3>
+                <p id="camStateDesc">
+                  Click <strong>Start Camera</strong> to run local hand tracking. Video frames never leave your browser.
+                </p>
+              </div>
+            </div>
+
+            <div class="threshold-row">
+              <label for="confSlider">
+                Confidence Threshold: <strong id="confSliderVal">65%</strong>
+              </label>
+              <input
+                id="confSlider"
+                type="range"
+                min="0.25"
+                max="0.95"
+                step="0.05"
+                value="0.65"
+                aria-label="Confidence threshold slider"
+              />
+            </div>
+          </div>
+
+          <!-- Right: Prediction Ring + Top 3 + Word Builder -->
+          <div class="prediction-panel">
+            <div class="glass-card pred-hero-card">
+              <div class="pred-ring-wrap">
+                <svg class="progress-ring" viewBox="0 0 140 140" aria-hidden="true">
+                  <circle class="ring-bg" cx="70" cy="70" r="58" />
+                  <circle id="confRingCircle" class="ring-fill-conf" cx="70" cy="70" r="58" />
+                  <circle id="holdRingCircle" class="ring-fill-hold" cx="70" cy="70" r="65" />
+                </svg>
+                <div class="pred-center">
+                  <span id="predChar" class="pred-char" aria-live="polite">—</span>
+                  <span id="predConfText" class="pred-conf-text">0.0%</span>
+                </div>
+              </div>
+
+              <div class="pred-meta">
+                <span class="meta-label">Smoothed Prediction (10-frame vote)</span>
+                <div class="conf-bar-track" aria-hidden="true">
+                  <div id="confBarFill" class="conf-bar-fill"></div>
+                </div>
+                <div class="hold-status-row">
+                  <span>Hold 1.5s to type</span>
+                  <span id="holdPercentText">0%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card top3-card">
+              <h3>Top-3 Candidates</h3>
+              <div id="top3List" class="top3-list">
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+              </div>
+            </div>
+
+            <div class="glass-card word-builder-card">
+              <div class="wb-header">
+                <h3>Word Builder</h3>
+                <span class="wb-hint">Auto-appends on steady hold</span>
+              </div>
+              <textarea
+                id="wordOutput"
+                class="word-textarea"
+                rows="3"
+                placeholder="Hold signs to spell words, or type/edit here…"
+                aria-label="Word builder output text"
+              ></textarea>
+              <div class="wb-actions">
+                <button id="wbSpaceBtn" class="btn btn-glass btn-sm" type="button">Space</button>
+                <button id="wbBackBtn" class="btn btn-glass btn-sm" type="button">Backspace</button>
+                <button id="wbClearBtn" class="btn btn-glass btn-sm" type="button">Clear</button>
+                <button id="wbSpeakBtn" class="btn btn-primary btn-sm" type="button">Speak</button>
+                <button id="wbCopyBtn" class="btn btn-glass btn-sm" type="button">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Sign Library -->
+    <section id="library" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Reference</span>
+          <h2>ASL Sign Library (A–Z &amp; 0–9)</h2>
+          <p>Search any letter or digit and click or press Enter on a card to flip for hand-shape instructions.</p>
+        </div>
+
+        <div class="library-controls reveal">
+          <div class="search-box">
+            <input
+              id="librarySearch"
+              type="search"
+              placeholder="Search sign or posture (e.g., A, 5, fist, thumb)…"
+              aria-label="Search ASL sign library"
+            />
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filter signs by category">
+            <button class="filter-pill active" data-filter="all" type="button">All (36)</button>
+            <button class="filter-pill" data-filter="letter" type="button">Letters (A–Z)</button>
+            <button class="filter-pill" data-filter="digit" type="button">Digits (0–9)</button>
+          </div>
+        </div>
+
+        <div id="libraryGrid" class="library-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. Practice Mode (Gamified) -->
+    <section id="practice" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Gamified Training</span>
+          <h2>Practice Mode</h2>
+          <p>Test your signing speed and accuracy against a countdown clock and build your best streak.</p>
+        </div>
+
+        <div class="practice-layout glass-card reveal">
+          <div class="practice-topbar">
+            <div class="practice-controls">
+              <label for="practiceDifficulty" class="sr-only">Difficulty category</label>
+              <select id="practiceDifficulty" class="select-input" aria-label="Practice difficulty">
+                <option value="mixed">Mixed (A–Z &amp; 0–9)</option>
+                <option value="letters">Letters Only (A–Z)</option>
+                <option value="digits">Digits Only (0–9)</option>
+              </select>
+              <button id="practiceStartBtn" class="btn btn-primary" type="button">Start Round</button>
+              <button id="practiceSkipBtn" class="btn btn-glass" type="button" disabled>Skip Sign</button>
+            </div>
+
+            <div class="practice-scoreboard" aria-live="polite">
+              <div class="score-pill">
+                <span class="score-label">Score</span>
+                <strong id="practiceScore">0</strong>
+              </div>
+              <div class="score-pill">
+                <span class="score-label">Streak</span>
+                <strong id="practiceStreak">0 🔥</strong>
+              </div>
+              <div class="score-pill">
+                <span class="score-label">Best</span>
+                <strong id="practiceBest">0 🏆</strong>
+              </div>
+              <div class="score-pill timer-pill">
+                <span class="score-label">Time</span>
+                <strong id="practiceTimer">60s</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="practice-body">
+            <div class="target-stage">
+              <span class="target-caption">Perform This Sign</span>
+              <div id="practiceTargetChar" class="target-char">?</div>
+              <p id="practicePromptText" class="target-hint">
+                Press <strong>Start Round</strong> (and start your camera above if not running).
+              </p>
+              <div class="practice-hint-row">
+                <button id="practiceHintBtn" class="btn btn-glass btn-sm" type="button">
+                  Show Hand Tip
+                </button>
+              </div>
+              <div id="practiceHintBox" class="practice-hint-box hidden">
+                <img id="practiceHintImg" alt="Target sign reference" />
+                <p id="practiceHintDesc"></p>
+              </div>
+            </div>
+
+            <div class="practice-feedback">
+              <h3>Live Detection Status</h3>
+              <div class="feedback-meter">
+                <span>Detected:</span>
+                <strong id="practiceDetected">—</strong>
+              </div>
+              <div class="feedback-meter">
+                <span>Match Status:</span>
+                <strong id="practiceStatus">Waiting to start</strong>
+              </div>
+              <p class="practice-note">
+                Tip: Hold the target sign cleanly inside the webcam frame above. A confident match triggers celebration confetti and advances automatically!
+              </p>
+              <a href="#live" class="btn btn-glass btn-sm">Jump to Webcam View ↑</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. About / Model Info -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Architecture &amp; Transparency</span>
+          <h2>About the Model &amp; Privacy</h2>
+          <p>Benchmarked with strict sequence-block and hash-grouped 70/15/15 splits to prevent frame leakage.</p>
+        </div>
+
+        <div class="about-grid">
+          <article class="glass-card about-card reveal">
+            <h3>Model Performance</h3>
+            <ul class="metric-list">
+              <li><span>Active Classifier</span><strong>Keras MLP (256 → 128 → 36)</strong></li>
+              <li><span>Test Accuracy</span><strong>97.62%</strong></li>
+              <li><span>Macro F1-Score</span><strong>0.9710</strong></li>
+              <li><span>SVM (RBF) Baseline</span><strong>97.14% test acc</strong></li>
+              <li><span>RandomForest Baseline</span><strong>95.46% test acc</strong></li>
+              <li><span>Dataset Yield</span><strong>34,638 hand samples (36 classes)</strong></li>
+            </ul>
+          </article>
+
+          <article class="glass-card about-card reveal">
+            <h3>Known Limitations</h3>
+            <ul class="bullet-list">
+              <li><strong>Dynamic Signs (J &amp; Z):</strong> Real ASL letters <code>J</code> and <code>Z</code> involve wrist motion; static-frame models recognize their hold/end posture only.</li>
+              <li><strong>Similar Static Shapes:</strong> Closely related postures such as <code>R/U</code>, <code>6/W</code>, <code>M/N</code>, <code>0/O</code>, and <code>2/V</code> can occasionally overlap from a single 2D camera angle.</li>
+              <li><strong>Lighting &amp; Framing:</strong> Keep your full hand and wrist visible against good lighting for optimal MediaPipe tracking.</li>
+            </ul>
+          </article>
+
+          <article class="glass-card about-card reveal">
+            <h3>Privacy-First Processing</h3>
+            <p>
+              All webcam frames are processed locally inside your browser using the pinned MediaPipe Tasks Vision WebAssembly runtime.
+            </p>
+            <p>
+              <strong>No images or video streams are ever uploaded, stored, or transmitted</strong>—only normalized 3D hand landmark coordinates are sent to the FastAPI <code>/predict</code> endpoint.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>SignPulse AI • ASL Fingerspelling &amp; Digits Recognition (0–9, A–Z)</p>
+      <p class="footer-sub">Powered by MediaPipe Tasks Vision, FastAPI &amp; TensorFlow/Keras</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/animations.js"></script>
+  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/recognition.js"></script>
+  <script type="module" src="/js/practice.js"></script>
+</body>
+</html>

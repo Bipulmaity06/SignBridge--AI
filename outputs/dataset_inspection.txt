@@ -1,0 +1,63 @@
+==============================================================================
+DATASET INSPECTION REPORT (STEP 0)
+==============================================================================
+Class    Source       Images     Image Size   Folder
+------------------------------------------------------------------------------
+0        Digits          500        400x400   American Sign Language Digits Dataset\0\Input Images - Sign 0
+1        Digits          500        400x400   American Sign Language Digits Dataset\1\Input Images - Sign 1
+2        Digits          500        400x400   American Sign Language Digits Dataset\2\Input Images - Sign 2
+3        Digits          500        400x400   American Sign Language Digits Dataset\3\Input Images - Sign 3
+4        Digits          500        400x400   American Sign Language Digits Dataset\4\Input Images - Sign 4
+5        Digits          500        400x400   American Sign Language Digits Dataset\5\Input Images - Sign 5
+6        Digits          500        400x400   American Sign Language Digits Dataset\6\Input Images - Sign 6
+7        Digits          500        400x400   American Sign Language Digits Dataset\7\Input Images - Sign 7
+8        Digits          500        400x400   American Sign Language Digits Dataset\8\Input Images - Sign 8
+9        Digits          500        400x400   American Sign Language Digits Dataset\9\Input Images - Sign 9
+A        Alphabet       3000        200x200   asl_alphabet_train\A
+B        Alphabet       3000        200x200   asl_alphabet_train\B
+C        Alphabet       3000        200x200   asl_alphabet_train\C
+D        Alphabet       3000        200x200   asl_alphabet_train\D
+E        Alphabet       3000        200x200   asl_alphabet_train\E
+F        Alphabet       3000        200x200   asl_alphabet_train\F
+G        Alphabet       3000        200x200   asl_alphabet_train\G
+H        Alphabet       3000        200x200   asl_alphabet_train\H
+I        Alphabet       3000        200x200   asl_alphabet_train\I
+J        Alphabet       3000        200x200   asl_alphabet_train\J
+K        Alphabet       3000        200x200   asl_alphabet_train\K
+L        Alphabet       3000        200x200   asl_alphabet_train\L
+M        Alphabet       3000        200x200   asl_alphabet_train\M
+N        Alphabet       3000        200x200   asl_alphabet_train\N
+O        Alphabet       3000        200x200   asl_alphabet_train\O
+P        Alphabet       3000        200x200   asl_alphabet_train\P
+Q        Alphabet       3000        200x200   asl_alphabet_train\Q
+R        Alphabet       3000        200x200   asl_alphabet_train\R
+S        Alphabet       3000        200x200   asl_alphabet_train\S
+T        Alphabet       3000        200x200   asl_alphabet_train\T
+U        Alphabet       3000        200x200   asl_alphabet_train\U
+V        Alphabet       3000        200x200   asl_alphabet_train\V
+W        Alphabet       3000        200x200   asl_alphabet_train\W
+X        Alphabet       3000        200x200   asl_alphabet_train\X
+Y        Alphabet       3000        200x200   asl_alphabet_train\Y
+Z        Alphabet       3000        200x200   asl_alphabet_train\Z
+------------------------------------------------------------------------------
+Total valid classes: 36 | Total raw images: 83000
+
+Ignored folders:
+  - American Sign Language Digits Dataset\0\Output Images - Sign 0 (500 images): annotated skeleton overlay duplicate of Input Images
+  - American Sign Language Digits Dataset\1\Output Images - Sign 1 (500 images): annotated skeleton overlay duplicate of Input Images
+  - American Sign Language Digits Dataset\2\Output Images - Sign 2 (500 images): annotated skeleton overlay duplicate of Input Images
+  - American Sign Language Digits Dataset\3\Output Images - Sign 3 (500 images): annotated skeleton overlay duplicate of Input Images
+  - American Sign Language Digits Dataset\4\Output Images - Sign 4 (500 images): annotated skeleton overlay duplicate of Input Images
+  - American Sign Language Digits Dataset\5\Output Images - Sign 5 (500 images): annotated skeleton overlay duplicate of Input Images
+  - American Sign Language Digits Dataset\6\Output Images - Sign 6 (500 images): annotated skeleton overlay duplicate of Input Images
+  - American Sign Language Digits Dataset\7\Output Images - Sign 7 (500 images): annotated skeleton overlay duplicate of Input Images
+  - American Sign Language Digits Dataset\8\Output Images - Sign 8 (500 images): annotated skeleton overlay duplicate of Input Images
+  - American Sign Language Digits Dataset\9\Output Images - Sign 9 (500 images): annotated skeleton overlay duplicate of Input Images
+  - asl_alphabet_train\del (3000 images): ignored auxiliary class 'del'
+  - asl_alphabet_train\nothing (3000 images): ignored auxiliary class 'nothing'
+  - asl_alphabet_train\space (3000 images): ignored auxiliary class 'space'
+
+WARNINGS:
+  [!] CLASS IMBALANCE: Raw counts range from 500 (digits) to 3000 (letters) (6.0x ratio). Even with MAX_IMAGES_PER_CLASS=1500, letters will outnumber digits ~3:1. Training will apply class weights and data augmentation.
+  [!] NEAR-DUPLICATE FRAMES: The Kaggle ASL Alphabet dataset contains consecutive video frames with very small pose/lighting variation, and the Digits dataset contains some identical/near-identical frames. Training uses group-aware splitting on frame sequences and image hashes to reduce train/val/test leakage.
+==============================================================================
